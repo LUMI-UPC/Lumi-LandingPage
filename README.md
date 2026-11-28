@@ -34,10 +34,10 @@ para el curso IHC y Tecnologías Móviles (1ASI0385) de la Universidad Peruana d
 
 | Recurso | Enlace |
 |---|---|
-| Landing publicado | https://lumi-upc.github.io/Lumi-landing-page/ |
-| Repositorio | https://github.com/LUMI-UPC/Lumi-landing-page |
+| Landing publicado | https://lumi-upc.github.io/Lumi-LandingPage/ |
+| Repositorio | https://github.com/LUMI-UPC/Lumi-LandingPage |
 | Diseño en Figma | https://www.figma.com/design/BCU2mabbaiTamg5pwkz2T3/LUMI-grupo1-2026 |
-| Versión actual | [v1.1.0](https://github.com/LUMI-UPC/Lumi-landing-page/releases/tag/v1.1.0) |
+| Versión actual | [v1.1.0](https://github.com/LUMI-UPC/Lumi-LandingPage/releases/tag/v1.1.0) |
 
 ## Secciones del landing
 
@@ -83,12 +83,13 @@ Bienestar y Perfil**) y simula **35 historias de usuario del core**. Los datos v
 - HTML5
 - CSS3
 - JavaScript (interacciones simples)
+- Google Fonts
 
 ## Cómo ver el landing
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/LUMI-UPC/Lumi-landing-page.git
+   git clone https://github.com/LUMI-UPC/Lumi-LandingPage.git
    ```
 2. Abre el archivo `public/index.html` en tu navegador.
 
@@ -118,7 +119,7 @@ Bienestar y Perfil**) y simula **35 historias de usuario del core**. Los datos v
 
 1. El landing se publica desde la carpeta `public/` de la rama `main` con GitHub Actions (`.github/workflows/pages.yml`).
 2. En **Settings → Pages**, la fuente es *GitHub Actions*.
-3. Cada *release* que se une a `main` se publica automáticamente en https://lumi-upc.github.io/Lumi-landing-page/
+3. Cada *release* que se une a `main` se publica automáticamente en https://lumi-upc.github.io/Lumi-LandingPage/
 
 ## Versiones
 
@@ -162,7 +163,7 @@ Formato: `tipo(alcance): descripción` en inglés y en imperativo.
 
 - Nombres de archivos, carpetas, clases, ids y variables **en inglés**. Los textos que ve la usuaria van en español.
 - Clases con la metodología **BEM**: `bloque__elemento--modificador` (ej. `header__menu-button`, `button--primary`).
-- Cada sección tiene su propio archivo en `css/sections/` y reutiliza los estilos de `css/base.css`.
+- Cada sección tiene su propio archivo en `public/assets/styles/sections/` y reutiliza los estilos de `public/assets/styles/base.css`.
 - HTML5 semántico (`header`, `nav`, `main`, `section`, `footer`), `alt` en las imágenes y `aria-labelledby` en cada sección.
 - Diseño *responsive*: se revisa en celular (375 px) y en escritorio (1440 px).
 - Versionado semántico para las *releases*: `vMAYOR.MENOR.PARCHE` (ej. `v1.0.0`).
