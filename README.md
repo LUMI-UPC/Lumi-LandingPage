@@ -6,20 +6,44 @@ para que cada mujer planifique sus clases, reuniones y tareas según su energía
 Este repositorio contiene el Landing Page de Lumi, desarrollado por la startup **6Bits**
 para el curso IHC y Tecnologías Móviles (1ASI0385) de la Universidad Peruana de Ciencias Aplicadas (UPC).
 
+## Autores (startup 6Bits)
+
+| Integrante | Carrera | Rol |
+|---|---|---|
+| Cielo Atencio | Ingeniería de Software | Team Leader |
+| Diego Davalos | Ingeniería de Software | Integrante |
+| Carlos Apaza | Ingeniería de Software | Integrante |
+| Gabriel Leon | Ingeniería de Sistemas de Información | Integrante |
+| Jose Collantes | Ingeniería de Sistemas de Información | Integrante |
+| Renato Ramirez | Ingeniería de Sistemas de Información | Integrante |
+
+## Segmentos objetivo
+
+- **Universitarias:** organizan exámenes y entregas según su ciclo.
+- **Profesionales:** planifican reuniones críticas en sus días de más energía.
+- **Madres de familia:** coordinan el hogar, las citas de sus hijos y su bienestar.
+
+## Características principales
+
+- **Calendario unificado:** el periodo estimado junto a clases, reuniones y tareas.
+- **Alertas predictivas:** avisos cuando una actividad importante coincide con días de baja energía.
+- **Reprogramación inteligente:** sugerencias de mejores fechas para actividades críticas.
+- **Privacidad total:** bloqueo con PIN o huella, modo discreto y control de los datos.
+
 ## Enlaces
 
 | Recurso | Enlace |
 |---|---|
-| Landing publicado | https://lumi-upc.github.io/Lumi-landing-page/ |
-| Repositorio | https://github.com/LUMI-UPC/Lumi-landing-page |
+| Landing publicado | https://lumi-upc.github.io/Lumi-LandingPage/ |
+| Repositorio | https://github.com/LUMI-UPC/Lumi-LandingPage |
 | Diseño en Figma | https://www.figma.com/design/BCU2mabbaiTamg5pwkz2T3/LUMI-grupo1-2026 |
-| Versión actual | [v1.1.0](https://github.com/LUMI-UPC/Lumi-landing-page/releases/tag/v1.1.0) |
+| Versión actual | [v1.1.0](https://github.com/LUMI-UPC/Lumi-LandingPage/releases/tag/v1.1.0) |
 
 ## Secciones del landing
 
 Header · Hero · Problema · Funcionalidades · Cómo funciona · Para quién es · **Prueba Lumi** · Planes · Validación · Nosotros · Preguntas frecuentes · Footer
 
-Páginas: `index.html` (landing), `app.html` (demo de la app) y `privacy.html` (privacidad, términos y eliminación de datos).
+Páginas (en `public/`): `index.html` (landing), `app.html` (demo de la app) y `privacy.html` (privacidad, términos y eliminación de datos).
 
 ## Prueba Lumi (demo de la app)
 
@@ -59,37 +83,43 @@ Bienestar y Perfil**) y simula **35 historias de usuario del core**. Los datos v
 - HTML5
 - CSS3
 - JavaScript (interacciones simples)
+- Google Fonts
 
 ## Cómo ver el landing
 
 1. Clona el repositorio:
    ```bash
-   git clone https://github.com/LUMI-UPC/Lumi-landing-page.git
+   git clone https://github.com/LUMI-UPC/Lumi-LandingPage.git
    ```
-2. Abre el archivo `index.html` en tu navegador.
+2. Abre el archivo `public/index.html` en tu navegador.
 
 ## Estructura
 
 ```
-├── index.html            # landing
-├── app.html              # demo de la app a pantalla completa
-├── privacy.html          # privacidad, términos y eliminación de datos
-├── manifest.webmanifest  # permite agregar la demo a la pantalla de inicio
-├── css/
-│   ├── base.css          # colores, tipografía y componentes compartidos
-│   └── sections/         # estilos de cada sección
-├── js/
-│   ├── menu.js           # menú en celular
-│   ├── faq.js            # preguntas frecuentes
-│   └── try-lumi.js       # lógica de la demo
-└── assets/images/        # logo e íconos
+├── README.md
+├── .github/workflows/pages.yml   # publica la carpeta public/ en GitHub Pages
+└── public/                       # carpeta principal del proyecto (.html)
+    ├── index.html                # landing
+    ├── app.html                  # demo de la app a pantalla completa
+    ├── privacy.html              # privacidad, términos y eliminación de datos
+    ├── favicon.ico
+    ├── manifest.webmanifest      # permite agregar la demo a la pantalla de inicio
+    └── assets/
+        ├── styles/
+        │   ├── styles.css        # hoja principal (importa base y secciones)
+        │   ├── base.css          # colores, tipografía y componentes compartidos
+        │   └── sections/         # estilos de cada sección
+        ├── scripts/
+        │   ├── main.js           # menú en celular y preguntas frecuentes
+        │   └── try-lumi.js       # lógica de la demo
+        └── images/               # logo e íconos
 ```
 
 ## Despliegue (GitHub Pages)
 
-1. El landing se publica desde la rama `main`, carpeta raíz (`/`).
-2. En **Settings → Pages**, la fuente es *Deploy from a branch* → `main` → `/ (root)`.
-3. Cada *release* que se une a `main` se publica automáticamente en https://lumi-upc.github.io/Lumi-landing-page/
+1. El landing se publica desde la carpeta `public/` de la rama `main` con GitHub Actions (`.github/workflows/pages.yml`).
+2. En **Settings → Pages**, la fuente es *GitHub Actions*.
+3. Cada *release* que se une a `main` se publica automáticamente en https://lumi-upc.github.io/Lumi-LandingPage/
 
 ## Versiones
 
@@ -133,7 +163,7 @@ Formato: `tipo(alcance): descripción` en inglés y en imperativo.
 
 - Nombres de archivos, carpetas, clases, ids y variables **en inglés**. Los textos que ve la usuaria van en español.
 - Clases con la metodología **BEM**: `bloque__elemento--modificador` (ej. `header__menu-button`, `button--primary`).
-- Cada sección tiene su propio archivo en `css/sections/` y reutiliza los estilos de `css/base.css`.
+- Cada sección tiene su propio archivo en `public/assets/styles/sections/` y reutiliza los estilos de `public/assets/styles/base.css`.
 - HTML5 semántico (`header`, `nav`, `main`, `section`, `footer`), `alt` en las imágenes y `aria-labelledby` en cada sección.
 - Diseño *responsive*: se revisa en celular (375 px) y en escritorio (1440 px).
 - Versionado semántico para las *releases*: `vMAYOR.MENOR.PARCHE` (ej. `v1.0.0`).
