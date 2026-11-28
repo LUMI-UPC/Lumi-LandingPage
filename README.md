@@ -6,6 +6,30 @@ para que cada mujer planifique sus clases, reuniones y tareas según su energía
 Este repositorio contiene el Landing Page de Lumi, desarrollado por la startup **6Bits**
 para el curso IHC y Tecnologías Móviles (1ASI0385) de la Universidad Peruana de Ciencias Aplicadas (UPC).
 
+## Autores (startup 6Bits)
+
+| Integrante | Carrera | Rol |
+|---|---|---|
+| Cielo Atencio | Ingeniería de Software | Team Leader |
+| Diego Davalos | Ingeniería de Software | Integrante |
+| Carlos Apaza | Ingeniería de Software | Integrante |
+| Gabriel Leon | Ingeniería de Sistemas de Información | Integrante |
+| Jose Collantes | Ingeniería de Sistemas de Información | Integrante |
+| Renato Ramirez | Ingeniería de Sistemas de Información | Integrante |
+
+## Segmentos objetivo
+
+- **Universitarias:** organizan exámenes y entregas según su ciclo.
+- **Profesionales:** planifican reuniones críticas en sus días de más energía.
+- **Madres de familia:** coordinan el hogar, las citas de sus hijos y su bienestar.
+
+## Características principales
+
+- **Calendario unificado:** el periodo estimado junto a clases, reuniones y tareas.
+- **Alertas predictivas:** avisos cuando una actividad importante coincide con días de baja energía.
+- **Reprogramación inteligente:** sugerencias de mejores fechas para actividades críticas.
+- **Privacidad total:** bloqueo con PIN o huella, modo discreto y control de los datos.
+
 ## Enlaces
 
 | Recurso | Enlace |
@@ -19,7 +43,7 @@ para el curso IHC y Tecnologías Móviles (1ASI0385) de la Universidad Peruana d
 
 Header · Hero · Problema · Funcionalidades · Cómo funciona · Para quién es · **Prueba Lumi** · Planes · Validación · Nosotros · Preguntas frecuentes · Footer
 
-Páginas: `index.html` (landing), `app.html` (demo de la app) y `privacy.html` (privacidad, términos y eliminación de datos).
+Páginas (en `public/`): `index.html` (landing), `app.html` (demo de la app) y `privacy.html` (privacidad, términos y eliminación de datos).
 
 ## Prueba Lumi (demo de la app)
 
@@ -66,29 +90,34 @@ Bienestar y Perfil**) y simula **35 historias de usuario del core**. Los datos v
    ```bash
    git clone https://github.com/LUMI-UPC/Lumi-landing-page.git
    ```
-2. Abre el archivo `index.html` en tu navegador.
+2. Abre el archivo `public/index.html` en tu navegador.
 
 ## Estructura
 
 ```
-├── index.html            # landing
-├── app.html              # demo de la app a pantalla completa
-├── privacy.html          # privacidad, términos y eliminación de datos
-├── manifest.webmanifest  # permite agregar la demo a la pantalla de inicio
-├── css/
-│   ├── base.css          # colores, tipografía y componentes compartidos
-│   └── sections/         # estilos de cada sección
-├── js/
-│   ├── menu.js           # menú en celular
-│   ├── faq.js            # preguntas frecuentes
-│   └── try-lumi.js       # lógica de la demo
-└── assets/images/        # logo e íconos
+├── README.md
+├── .github/workflows/pages.yml   # publica la carpeta public/ en GitHub Pages
+└── public/                       # carpeta principal del proyecto (.html)
+    ├── index.html                # landing
+    ├── app.html                  # demo de la app a pantalla completa
+    ├── privacy.html              # privacidad, términos y eliminación de datos
+    ├── favicon.ico
+    ├── manifest.webmanifest      # permite agregar la demo a la pantalla de inicio
+    └── assets/
+        ├── styles/
+        │   ├── styles.css        # hoja principal (importa base y secciones)
+        │   ├── base.css          # colores, tipografía y componentes compartidos
+        │   └── sections/         # estilos de cada sección
+        ├── scripts/
+        │   ├── main.js           # menú en celular y preguntas frecuentes
+        │   └── try-lumi.js       # lógica de la demo
+        └── images/               # logo e íconos
 ```
 
 ## Despliegue (GitHub Pages)
 
-1. El landing se publica desde la rama `main`, carpeta raíz (`/`).
-2. En **Settings → Pages**, la fuente es *Deploy from a branch* → `main` → `/ (root)`.
+1. El landing se publica desde la carpeta `public/` de la rama `main` con GitHub Actions (`.github/workflows/pages.yml`).
+2. En **Settings → Pages**, la fuente es *GitHub Actions*.
 3. Cada *release* que se une a `main` se publica automáticamente en https://lumi-upc.github.io/Lumi-landing-page/
 
 ## Versiones
